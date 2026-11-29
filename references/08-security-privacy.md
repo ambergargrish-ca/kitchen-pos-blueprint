@@ -9,9 +9,26 @@
 - Cookies: staff HttpOnly, Secure, SameSite=Strict; guests SameSite=Lax (90 days); platform admin separate cookie, 8 hours, behind SSO with two-factor before live.
 - Every state-changing call needs a custom header (blocks cross-site form posts).
 
+### Guest sign-in codes (texted)
+
+- 6 digits from a secure random source, stored only as a hash scoped to the business and phone, single use, 10 minutes. A new code cancels the old one. Rate limit per phone and per IP.
+- The text ends with a last line `@yourdomain #123456`, using the host the guest is on (each restaurant's custom domain included). Android Chrome fills the code with no tap, iPhone offers it with one tap, and neither offers it on a look-alike site. Skip the line for local hosts.
+- The text log keeps a masked copy (`your code is ••••••`), never the code.
+- The screen: one input drawn as boxes (paste and autofill keep working), sent on the last digit, with checking, wrong and right states. Never ask a guest to read a code to staff.
+
 ## Authorization
 
 Tenant filter on every query. Role check on every route. Module check on every route. Object-level checks: an order id from another tenant returns 404, not 403.
+
+### Role walls for help guides and assistants
+
+An in-app assistant is a second door into every screen, so it gets the same walls as the routes.
+
+- **Three guides, three audiences.** The business's staff app (owner, manager, staff, kitchen), the driver app, and the platform team behind the product. Each how-to is tagged with the lowest staff role that can do it, or the platform permission it needs. A business user's sign-in opens nothing on the platform, guide and assistant included (test it).
+- **No steps above the asker's role.** If a server asks how to change opening hours, the answer names who can do it and gives no steps. The Help screen lists only the asker's own how-tos.
+- **Figures follow location locks.** A manager locked to one location gets that location's numbers even when the browser names no location, and a 403 for any other.
+- **Scoped platform roles stay scoped.** A sales rep's assistant sees only their own businesses and leads, the same rule as their screens. Support can search the business guide to help an owner (how-to text only, no business data).
+- **Keep guides current by test.** A test fails when a staff app, driver app or platform screen has no how-to, so the assistant never says a real feature does not exist. A rule in the repo's agent instructions covers new buttons on existing screens.
 
 ## Secrets
 

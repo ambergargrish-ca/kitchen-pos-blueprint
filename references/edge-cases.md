@@ -218,6 +218,9 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **AI-06 (P1) Transcripts.** **Rule:** stored for staff review; disclose recording where the law needs it.
 - **AI-07 (P1) "Ask your data" assistants.** **Rule:** read-only tools, totals and first names only, daily question cap per business.
 - **AI-08 (P1) AI-written marketing.** **Rule:** drafts only; nothing is sent or posted without the normal button.
+- **AI-09 (P0) Assistant reaches above the asker's role.** A server asks the assistant how to refund or change settings and gets the owner's steps, or a business user reaches platform how-tos. **Rule:** each how-to carries its role or permission; above it, answer with who to ask and no steps; business sign-ins get 401 on every platform guide and assistant route.
+- **AI-10 (P0) Assistant ignores location locks.** A manager locked to one location asks for sales with no location named and gets the whole business. **Rule:** the assistant uses the same location scope as the routes: default to the person's own location, 403 for any other.
+- **AI-11 (P2) Help guide out of date.** A new screen ships without a how-to and the assistant says the feature does not exist. **Rule:** a test fails when any screen of any app has no how-to.
 
 ## 15. Texts, email and marketing (MSG)
 
@@ -304,6 +307,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **SEC-05 (P0) Secrets in the repo.** **Rule:** platform secret store only; CI fails on secrets.
 - **SEC-06 (P1) Platform admin with password only.** **Rule:** put the admin behind SSO with two-factor before taking real money.
 - **SEC-07 (P1) Backups.** **Rule:** point-in-time recovery plus scheduled exports, and a tested restore.
+- **SEC-08 (P1) Sign-in codes that can be phished or replayed.** **Rule:** hashed, single use, 10 minutes, rate limited; the text ends with `@yourdomain #code` so phones only offer it on the real site; the log keeps a masked copy.
 
 ## 23. Devices and apps (DEV)
 

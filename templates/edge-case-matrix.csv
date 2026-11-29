@@ -166,6 +166,9 @@ AI-05,P1,Phone AI agent,Cost runaway,,todo
 AI-06,P1,Phone AI agent,Transcripts,,todo
 AI-07,P1,Phone AI agent,"""Ask your data"" assistants",,todo
 AI-08,P1,Phone AI agent,AI-written marketing,,todo
+AI-09,P0,Phone AI agent,Assistant reaches above the asker's role,,todo
+AI-10,P0,Phone AI agent,Assistant ignores location locks,,todo
+AI-11,P2,Phone AI agent,Help guide out of date,,todo
 MSG-01,P0,"Texts, email and marketing",Consent,,todo
 MSG-02,P0,"Texts, email and marketing",STOP replies,,todo
 MSG-03,P1,"Texts, email and marketing",Quiet hours,,todo
@@ -228,6 +231,7 @@ SEC-04,P0,Security and web,Rate limits,,todo
 SEC-05,P0,Security and web,Secrets in the repo,,todo
 SEC-06,P1,Security and web,Platform admin with password only,,todo
 SEC-07,P1,Security and web,Backups,,todo
+SEC-08,P1,Security and web,Sign-in codes that can be phished or replayed,,todo
 DEV-01,P1,Devices and apps,Kiosk left signed in as staff,,todo
 DEV-02,P1,Devices and apps,Kiosk card vs counter payment,,todo
 DEV-03,P1,Devices and apps,Stale cached code after deploy,,todo
