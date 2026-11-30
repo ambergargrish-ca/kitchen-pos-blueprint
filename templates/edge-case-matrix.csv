@@ -166,6 +166,9 @@ AI-05,P1,Phone AI agent,Cost runaway,,todo
 AI-06,P1,Phone AI agent,Transcripts,,todo
 AI-07,P1,Phone AI agent,"""Ask your data"" assistants",,todo
 AI-08,P1,Phone AI agent,AI-written marketing,,todo
+AI-09,P0,Phone AI agent,Assistant reaches above the asker's role,,todo
+AI-10,P0,Phone AI agent,Assistant ignores location locks,,todo
+AI-11,P2,Phone AI agent,Help guide out of date,,todo
 MSG-01,P0,"Texts, email and marketing",Consent,,todo
 MSG-02,P0,"Texts, email and marketing",STOP replies,,todo
 MSG-03,P1,"Texts, email and marketing",Quiet hours,,todo
@@ -228,11 +231,16 @@ SEC-04,P0,Security and web,Rate limits,,todo
 SEC-05,P0,Security and web,Secrets in the repo,,todo
 SEC-06,P1,Security and web,Platform admin with password only,,todo
 SEC-07,P1,Security and web,Backups,,todo
+SEC-08,P1,Security and web,Sign-in codes that can be phished or replayed,,todo
 DEV-01,P1,Devices and apps,Kiosk left signed in as staff,,todo
 DEV-02,P1,Devices and apps,Kiosk card vs counter payment,,todo
 DEV-03,P1,Devices and apps,Stale cached code after deploy,,todo
 DEV-04,P2,Devices and apps,Native wrappers,,todo
 DEV-05,P1,Devices and apps,Printers,,todo
+POS-33,P2,Tabs and the POS,A switch that waits for Save,,todo
+ORD-22,P1,Online ordering and guests,Order button on the business's own website,,todo
+AI-12,P1,Phone AI agent,Voice or speech model retired underneath you,,todo
+TEN-13,P1,"Tenancy, platform and billing",Work the platform team does for a business,,todo
 POS-23,P0,Tabs and the POS,Manager approval on a server's tablet,,todo
 POS-24,P1,Tabs and the POS,Courses fired too early or never,,todo
 POS-25,P1,Tabs and the POS,Moving or merging dishes between tabs,,todo

@@ -55,3 +55,24 @@ One hub per tenant. Any change (paid order, bump, payment, booking, call for sta
 ## Close of day
 
 Z report per branch, cash count vs expected, open tabs list, empty tabs to cancel, unsent lines warning, offline queue warning per device.
+
+## Screen behaviour on a busy shift
+
+Staff tap fast, with wet hands, on a slow kitchen Wi-Fi. The money core protects the data; these keep the screens honest. (Same list, for websites: no-slop-web `references/interaction-details.md`.)
+
+- **One tap, one action.** Pay, Send, Fire, Refund and Close tab lock the moment they are tapped and show they are working, then unlock on failure with the reason. The server is idempotent anyway (rule 4); the lock stops the second tap reaching it.
+- **Targets sized for thumbs.** POS and kitchen buttons at least 44 by 44 pixels (bigger for bump and pay), with space between Remove and Add. Small icons get a larger invisible hit area, not a larger icon.
+- **No theme flash.** Kitchen screens run dark; set the theme before first paint so a reload at 9pm doesn't flash white.
+- **Reserve space.** Menu photos, the order rail and live-updating totals keep a fixed size so a tile doesn't jump under a finger as data loads.
+- **Enter does the obvious thing.** PIN pads, search and payment amount fields submit on Enter (real forms), so a keyboard or barcode scanner works.
+- **Validate when the field is left.** Phone numbers, emails and gift card codes check on blur and on submit, not on every keystroke.
+- **Switch or checkbox, never both meanings.** A switch saves the moment it flips (role="switch"); anything that waits for a Save button is a checkbox. Each row is a 44px target and its label toggles it. Keep the brand colour for the one main action on each screen, so switches show "on" in ink rather than accent. (POS-33)
+- **Every state is a screen.** Loading has a time limit; offline says "Offline, 3 changes waiting" (never an endless spinner); a failed payment says what to do next; typed input is never lost.
+- **Toasts that wait.** "Order sent" and "Undo void" pause while touched or hovered; errors stay until dismissed; announced with role="status" or "alert".
+- **Share previews.** Guest-facing pages (menu, order tracking, bookings) carry a designed Open Graph image so the link looks right when a guest shares it.
+- **Tablet and phone basics.** Inputs at 16px or more so iPad Safari doesn't zoom on focus (PIN and amount pads bigger still); `touch-action: manipulation` on every control so fast taps on +/- or the keypad count twice instead of zooming; hover styles only inside `@media (hover: hover)` so tapped buttons don't stay highlighted; tap flash replaced with a real `:active` state.
+- **Right keyboard every time.** `inputmode="decimal"` for amounts and tips, `numeric` for PINs, table numbers and codes, `type="tel"` for guest phones, `type="email"` for receipts by email, `autocomplete="one-time-code"` on staff 2FA and guest verification codes, `enterkeyhint` on search (search) and the last field (done).
+- **Scroll stays put.** `overscroll-behavior: contain` on the order panel, menus, modals and the kitchen lanes so the screen behind doesn't move and pull-to-refresh can't reload the POS mid-order; category and ticket rows snap to items. Fixed kiosks and customer displays may lock zoom; staff and guest screens never do.
+- **Fields you can see, focus you can't miss.** Field borders at 3:1 contrast at rest, a 2px accent focus ring, labels outside the field, errors on blur. Under kitchen lighting a pale field disappears.
+- **One peak moment.** The guest's "Paid" or "Booked" confirmation can celebrate once (a short burst, a tick that draws in); staff screens confirm with a quiet tick and a sound option, never confetti.
+- **Type as a system.** Five to seven sizes on one ratio, two weights, tabular figures on every price, total, timer and ticket number so columns line up and live numbers don't wobble.

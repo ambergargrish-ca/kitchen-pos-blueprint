@@ -75,6 +75,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **POS-30 (P1) Guest-facing screens show too much.** The customer display or a pickup board leaks staff names, kitchen notes or guest names. **Rule:** the customer display shows dishes, discounts, tax, total and status only; a public "now serving" board shows order numbers only (no names) and leaves table orders off.
 - **POS-31 (P0) House account limit passed by two tablets.** **Rule:** charge to an account with the limit check and the balance change in one SQL statement, a ledger row per change (charge, payment, refund, adjustment), a manager to go over the limit, and statements built from the ledger with opening and closing balances.
 - **POS-32 (P1) Catering orders cooked at the wrong time.** **Rule:** minimum notice and a furthest date ahead; the quote is sent with a deposit link and the deposit lands on the catering bill once paid; the kitchen gets the order a set number of hours before the event, not when it is booked.
+- **POS-33 (P2) A switch that waits for Save.** Staff flip a switch, leave the screen, and the setting never changed because it only saved with the form. **Rule:** a switch acts the moment it flips (and says so to screen readers with role switch); a setting that waits for a Save button is a checkbox; every switch and checkbox row is at least a 44px target and its label toggles it. A test fails when a switch is only read on submit.
 
 ## 3. Offline mode (OFF)
 
@@ -128,6 +129,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **ORD-19 (P1) Fake big orders.** A large first order or a burst of orders from one number is cooked and never collected. **Rule:** hold such orders for a staff check before any ticket is created, alert the location, and release with a conditional update (only while still held) so it cannot be sent twice; regulars who have collected before are never held for ordering again; demo businesses get relaxed limits.
 - **ORD-20 (P1) Pay at the counter by phone abused.** **Rule:** offer it only to numbers that have collected an order before, below a limit, and never after a no-show; everyone else gets a card link by text, and the order notes why.
 - **ORD-21 (P1) Pickups nobody collects.** **Rule:** one reminder a set time after the order is ready (claimed once), then close it as not collected after a few hours; paid orders are not refunded; remember the number for ORD-20. Applies to web and phone orders, not POS tabs.
+- **ORD-22 (P1) Order button on the business's own website.** Their site's CSS restyles or hides the button, the chosen brand colour makes the text unreadable, or the button tries to take payment inside a page you do not control. **Rule:** one pasted script draws a plain link to the hosted ordering or booking page (tagged with its source), isolated from the host page's styles (for example shadow DOM); text colour picked by contrast against the chosen colour; at least a 48px target with a visible focus ring; every attribute the host page supplies (business id, colour, label) validated and length capped, and the label set as text, never HTML. Payment stays on your checkout.
 
 ## 6. QR table ordering (QR)
 
@@ -248,6 +250,10 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **AI-06 (P1) Transcripts.** **Rule:** stored for staff review; disclose recording where the law needs it.
 - **AI-07 (P1) "Ask your data" assistants.** **Rule:** read-only tools, totals and first names only, daily question cap per business.
 - **AI-08 (P1) AI-written marketing.** **Rule:** drafts only; nothing is sent or posted without the normal button.
+- **AI-09 (P0) Assistant reaches above the asker's role.** A server asks the assistant how to refund or change settings and gets the owner's steps, or a business user reaches platform how-tos. **Rule:** each how-to carries its role or permission; above it, answer with who to ask and no steps; business sign-ins get 401 on every platform guide and assistant route.
+- **AI-10 (P0) Assistant ignores location locks.** A manager locked to one location asks for sales with no location named and gets the whole business. **Rule:** the assistant uses the same location scope as the routes: default to the person's own location, 403 for any other.
+- **AI-11 (P2) Help guide out of date.** A new screen ships without a how-to and the assistant says the feature does not exist. **Rule:** a test fails when any screen of any app has no how-to.
+- **AI-12 (P1) Voice or speech model retired underneath you.** The provider shuts a model down and the phone agent goes silent on the day. **Rule:** keep the model name in config, not scattered through code; prefer a dated snapshot you have tested; check the provider's deprecations page on a schedule and put shutdown dates on the go-live tracker; a test call runs after every model change. Example, checked 29 November 2026: OpenAI lists its older text-to-speech models (`tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` snapshots) for shutdown on 6 January 2027.
 
 ## 15. Texts, email and marketing (MSG)
 
@@ -307,6 +313,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **TEN-10 (P1) Commission collected twice or never.** Checkout takes no platform fee because the plan bills it monthly, while the invoice skips it because "checkout took it". **Rule:** one function decides per plan where commission is collected (at checkout or on the invoice), and both sides ask it.
 - **TEN-11 (P1) Bank debit for platform invoices.** **Rule:** bank debit (for example Canadian pre-authorised debit) suits fixed subscription invoices, never guest orders, because it takes days to clear; keep it off until the payment method is enabled in the provider's dashboard, or invoice creation fails.
 - **TEN-12 (P1) Query parameter limits.** A busy day's "IN (...)" list passes the database's bound-parameter limit (100 on Cloudflare D1) and the screen fails at peak. **Rule:** chunk lists of ids into batches below the limit.
+- **TEN-13 (P1) Work the platform team does for a business.** Owners ask the platform team to change menus, promos, review replies or the website, and requests get lost in email, or the service is billed by quietly changing the business's agreed prices. **Rule:** a request queue per business with a status (open, doing, done, declined) and a reply the owner receives; the paid service is opted into by the owner, approved by the platform, stoppable by the owner at once, and billed as its own invoice line that never touches agreed prices; any free one-off (such as a first menu setup) is limited and recorded.
 
 ## 20. Replicating to other verticals (VRT)
 
@@ -341,6 +348,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **SEC-05 (P0) Secrets in the repo.** **Rule:** platform secret store only; CI fails on secrets.
 - **SEC-06 (P1) Platform admin with password only.** **Rule:** put the admin behind SSO with two-factor before taking real money.
 - **SEC-07 (P1) Backups.** **Rule:** point-in-time recovery plus scheduled exports, and a tested restore.
+- **SEC-08 (P1) Sign-in codes that can be phished or replayed.** **Rule:** hashed, single use, 10 minutes, rate limited; the text ends with `@yourdomain #code` so phones only offer it on the real site; the log keeps a masked copy.
 
 ## 23. Devices and apps (DEV)
 

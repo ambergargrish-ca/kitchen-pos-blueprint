@@ -9,9 +9,26 @@
 - Cookies: staff HttpOnly, Secure, SameSite=Strict; guests SameSite=Lax (90 days); platform admin separate cookie, 8 hours, behind SSO with two-factor before live.
 - Every state-changing call needs a custom header (blocks cross-site form posts).
 
+### Guest sign-in codes (texted)
+
+- 6 digits from a secure random source, stored only as a hash scoped to the business and phone, single use, 10 minutes. A new code cancels the old one. Rate limit per phone and per IP.
+- The text ends with a last line `@yourdomain #123456`, using the host the guest is on (each restaurant's custom domain included). Android Chrome fills the code with no tap, iPhone offers it with one tap, and neither offers it on a look-alike site. Skip the line for local hosts.
+- The text log keeps a masked copy (`your code is ••••••`), never the code.
+- The screen: one input drawn as boxes (paste and autofill keep working), sent on the last digit, with checking, wrong and right states. Never ask a guest to read a code to staff.
+
 ## Authorization
 
 Tenant filter on every query. Role check on every route. Module check on every route. Object-level checks: an order id from another tenant returns 404, not 403.
+
+### Role walls for help guides and assistants
+
+An in-app assistant is a second door into every screen, so it gets the same walls as the routes.
+
+- **Three guides, three audiences.** The business's staff app (owner, manager, staff, kitchen), the driver app, and the platform team behind the product. Each how-to is tagged with the lowest staff role that can do it, or the platform permission it needs. A business user's sign-in opens nothing on the platform, guide and assistant included (test it).
+- **No steps above the asker's role.** If a server asks how to change opening hours, the answer names who can do it and gives no steps. The Help screen lists only the asker's own how-tos.
+- **Figures follow location locks.** A manager locked to one location gets that location's numbers even when the browser names no location, and a 403 for any other.
+- **Scoped platform roles stay scoped.** A sales rep's assistant sees only their own businesses and leads, the same rule as their screens. Support can search the business guide to help an owner (how-to text only, no business data).
+- **Keep guides current by test.** A test fails when a staff app, driver app or platform screen has no how-to, so the assistant never says a real feature does not exist. A rule in the repo's agent instructions covers new buttons on existing screens.
 
 ## Secrets
 
@@ -36,3 +53,35 @@ Voids, discounts, comps, refunds, price and settings changes, staff edits, times
 ## Before real money
 
 Independent penetration test, live keys swapped deliberately, mocks and dev routes off, WAF rate limits on sign-in and order routes, provider certifications, backups with a tested restore. Full list: `templates/go-live-checklist.md`.
+
+## Ship-safe five (keep them closed by test)
+
+The five holes that sink quickly built apps. Each one is a check in the test suite, so a later change cannot quietly reopen it (Mainpoint: `test/shipsafe.test.js`).
+1. **Open data.** Every query on a business's data filters by `tenant_id` (or Row Level Security is on for every table, if the database offers it). A guest or staff member only ever sees their own business's rows.
+2. **Public file storage.** No public buckets. Uploaded photos and ID documents stay private; hand out signed links that expire (about 60 seconds) or serve them through an authenticated route.
+3. **Login checked only in the browser.** One server-side gate before every signed-in route returns 401 without a valid session; the only routes above it are sign-in flows (login, PIN, forgot, reset). Hiding a page in the front end is not a check.
+4. **Secret keys in the front end.** Nothing the browser downloads holds a secret key (Stripe `sk_`, webhook `whsec_`, cloud keys, model API keys). Scan every shipped file for key patterns; keep secrets in the platform secret store, never in config files committed to the repo.
+5. **No rate limit on paid endpoints.** Every route that calls a model, sends a text or places a call has a per-tenant (or per-IP) limit plus a monthly spend cap, so one bot cannot run up the bill overnight. The test lists every AI route and fails when one has no limit.
+
+## Five doors anyone can try from a browser
+
+Probe the live address for each; every one should be a 404 or a sealed cookie:
+- `/.env` (or `.dev.vars`): serve only a dedicated public folder, so config and secrets files are never in it.
+- Source maps (`*.js.map`): don't ship them, or the whole source reads like you wrote it for the visitor.
+- `/.git/config`: the repo must never be inside the served folder (the full history, secrets included, downloads from it).
+- Open tables: covered by ship-safe 1.
+- Login cookie: `HttpOnly` (no script can read it), `Secure`, `SameSite=Strict` (Lax for guest sign-in that arrives from links).
+
+## API mistakes to rule out (the other ten)
+
+Beyond the ship-safe five, check each of these before go-live:
+- **Trusting the front end.** Hiding the admin button is not security. Every route checks who the user is and what their role allows (`requireRole`), whatever the screen shows.
+- **Broken access control.** Check three things on every request: who is asking, which action, on which record. Watch fields as well as routes: a manager must not be able to set `role = owner`, and nobody can change prices or totals through an order call.
+- **Business logic abuse.** Validate the whole journey, not each call: points only after an order is paid (once, guarded by a flag), rewards only after the step they reward, a refund only up to what was paid.
+- **Trusting external APIs.** Verify every webhook (signature or HMAC, or a shared secret with a constant-time compare) and drop duplicates by event id. Re-read the payment status from the provider before marking an order paid.
+- **SSRF.** The server never fetches a URL the user typed. Outbound calls go to fixed provider hosts only; if a feature needs a user URL (import a menu from a link), allow-list the hosts and block private ranges.
+- **Sensitive data.** Mask phone numbers and card details in lists; return only the fields a screen needs.
+- **Input validation.** Clean and cap every field on the server (length, type, range, enum).
+- **Rate limiting.** See the ship-safe five.
+- **API inventory.** Know every live route; retire old ones, and keep dev and demo routes off in production.
+- **Configuration.** HSTS, a strict Content-Security-Policy, `frame-ancestors 'none'`, `nosniff`, a tight Permissions-Policy, and CORS `*` only on public routes that carry no cookies.
