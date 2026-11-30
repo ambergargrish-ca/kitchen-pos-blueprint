@@ -65,6 +65,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **POS-20 (P1) Business day past midnight.** A bar closes at 2am; the Z report splits the night across two days. **Rule:** a business-day cutoff per branch (for example 5am); sales belong to the day the shift started.
 - **POS-21 (P1) Z report run twice or mid-shift.** **Rule:** a Z report is a read of closed data for a business day; X reports are mid-shift; both reproducible.
 - **POS-22 (P2) Handheld screens.** Long menus on a phone. **Rule:** two-column buttons and a fixed bottom bar with total, Send, Bill, Pay.
+- **POS-33 (P2) A switch that waits for Save.** Staff flip a switch, leave the screen, and the setting never changed because it only saved with the form. **Rule:** a switch acts the moment it flips (and says so to screen readers with role switch); a setting that waits for a Save button is a checkbox; every switch and checkbox row is at least a 44px target and its label toggles it. A test fails when a switch is only read on submit.
 
 ## 3. Offline mode (OFF)
 
@@ -112,6 +113,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **ORD-14 (P1) Receipts.** **Rule:** tokenised receipt link; tax shown on its own line with the tax number; 80mm print layout.
 - **ORD-15 (P1) Reviews and problem reports.** A guest claims "missing item" a week later. **Rule:** problem reports for 48 hours, refund request capped at the order, manager resolves.
 - **ORD-16 (P2) Allergens and spice.** Junk values from the editor. **Rule:** allowed allergen list only, deduplicated; spice clamped 0 to 3.
+- **ORD-22 (P1) Order button on the business's own website.** Their site's CSS restyles or hides the button, the chosen brand colour makes the text unreadable, or the button tries to take payment inside a page you do not control. **Rule:** one pasted script draws a plain link to the hosted ordering or booking page (tagged with its source), isolated from the host page's styles (for example shadow DOM); text colour picked by contrast against the chosen colour; at least a 48px target with a visible focus ring; every attribute the host page supplies (business id, colour, label) validated and length capped, and the label set as text, never HTML. Payment stays on your checkout.
 
 ## 6. QR table ordering (QR)
 
@@ -221,6 +223,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **AI-09 (P0) Assistant reaches above the asker's role.** A server asks the assistant how to refund or change settings and gets the owner's steps, or a business user reaches platform how-tos. **Rule:** each how-to carries its role or permission; above it, answer with who to ask and no steps; business sign-ins get 401 on every platform guide and assistant route.
 - **AI-10 (P0) Assistant ignores location locks.** A manager locked to one location asks for sales with no location named and gets the whole business. **Rule:** the assistant uses the same location scope as the routes: default to the person's own location, 403 for any other.
 - **AI-11 (P2) Help guide out of date.** A new screen ships without a how-to and the assistant says the feature does not exist. **Rule:** a test fails when any screen of any app has no how-to.
+- **AI-12 (P1) Voice or speech model retired underneath you.** The provider shuts a model down and the phone agent goes silent on the day. **Rule:** keep the model name in config, not scattered through code; prefer a dated snapshot you have tested; check the provider's deprecations page on a schedule and put shutdown dates on the go-live tracker; a test call runs after every model change. Example, checked 29 November 2026: OpenAI lists its older text-to-speech models (`tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` snapshots) for shutdown on 6 January 2027.
 
 ## 15. Texts, email and marketing (MSG)
 
@@ -274,6 +277,7 @@ Copy the ids into `templates/edge-case-matrix.csv` and link each to its test.
 - **TEN-06 (P1) Billing re-run.** **Rule:** invoices safe to re-run (unique per tenant and month); pro rata after a trial or a mid-month start; usage (minutes, texts) added; commission only when not already taken at checkout.
 - **TEN-07 (P0) Support access.** **Rule:** "open as owner" needs a written reason, lasts an hour, shows a banner to the business, logged in both audit logs.
 - **TEN-08 (P1) Demo tenant abuse.** **Rule:** demo data resets; no real texts, emails or payments from demos.
+- **TEN-13 (P1) Work the platform team does for a business.** Owners ask the platform team to change menus, promos, review replies or the website, and requests get lost in email, or the service is billed by quietly changing the business's agreed prices. **Rule:** a request queue per business with a status (open, doing, done, declined) and a reply the owner receives; the paid service is opted into by the owner, approved by the platform, stoppable by the owner at once, and billed as its own invoice line that never touches agreed prices; any free one-off (such as a first menu setup) is limited and recorded.
 
 ## 20. Replicating to other verticals (VRT)
 

@@ -237,3 +237,7 @@ DEV-02,P1,Devices and apps,Kiosk card vs counter payment,,todo
 DEV-03,P1,Devices and apps,Stale cached code after deploy,,todo
 DEV-04,P2,Devices and apps,Native wrappers,,todo
 DEV-05,P1,Devices and apps,Printers,,todo
+POS-33,P2,Tabs and the POS,A switch that waits for Save,,todo
+ORD-22,P1,Online ordering and guests,Order button on the business's own website,,todo
+AI-12,P1,Phone AI agent,Voice or speech model retired underneath you,,todo
+TEN-13,P1,"Tenancy, platform and billing",Work the platform team does for a business,,todo
