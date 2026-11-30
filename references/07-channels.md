@@ -17,12 +17,25 @@ Every channel creates the same order through the same pricing function and ends 
 
 Photos, dietary tags, allergens, spice, portion and deal lines; options; pickup, delivery or dine in; promo codes; open/closed state; sold-out items hidden; live tracking by random token; retry payment; tips (optional); order ahead up to 7 days; guest accounts by texted code; reorder; saved addresses; favourites; referrals; reviews and problem reports; "Powered by <platform>" in the footer of a branded site.
 
+## Keep their website, add your button
+
+Many owners will not replace a website they paid for. Offer a pasted script that draws an "Order online" or "Book a table" button, inline or floating, as a plain link to the hosted ordering page tagged with its source. Isolate it from the host page's styles, choose text colour by contrast against the owner's colour, keep a 48px target, validate every attribute the host page supplies, and never take payment inside their page. Generate the snippet in the website settings with a live preview (ORD-22).
+
+## Showing owners what the delivery apps cost
+
+A comparison page (app commission against a direct order, with card fees and any per-delivery fee counted) is a strong sales tool, but commission rates change and vary by plan. Source every rate, show the date it was checked, limit it to the region the rates are from, and say it is an estimate.
+
+## Done for you requests
+
+If the platform team offers to do work for owners (menu changes, promos, review replies, website edits), run it as a queue with statuses and replies, opt in by the owner, and a separate bill line (TEN-13).
+
 ## Phone AI agent
 
 - Telephony (for example Twilio Media Streams) to a realtime voice model, one stateful session per call.
 - Greeting uses the business's name. No IVR menus. Transfer to a staff number on request or on failure.
 - Tools only: read menu and hours, price a cart (same function), place a pickup order, book a table, look up or cancel a booking, transfer. The model never states a price the server did not return.
 - Transcripts saved for staff. Monthly usage credit per tenant, then billed per minute or per outcome.
+- Keep the model name in config, check the provider's deprecations page on a schedule, and run a test call after any model change (AI-12).
 
 ## Delivery apps
 
