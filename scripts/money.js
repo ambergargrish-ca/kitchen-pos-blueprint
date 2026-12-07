@@ -47,6 +47,8 @@ export function priceCart(cart, itemsById, soldOut = new Set(), { maxLines = 50,
  * Bill totals. Discounts and rewards come off before tax. Delivery is taxed like the food.
  * taxInclusive: prices include tax (NZ GST). Otherwise tax is added (Canada).
  * rebate: { limitCents, bp } a lower rate when the goods part is at or under the limit (Ontario $4 food rebate).
+ * Lines with tax_exempt: true carry no tax. Discounts and rewards come off every line in proportion,
+ * so only the taxable lines' share of the goods (plus delivery) is taxed (MON-29).
  */
 export function totals(lines, { taxRateBp = 1500, taxInclusive = true, deliveryCents = 0, promo = null, rewardCents = 0, manualDiscountCents = 0, rebate = null } = {}) {
   const subtotal = lines.reduce((a, l) => a + l.unit_cents * l.qty, 0);
@@ -61,14 +63,17 @@ export function totals(lines, { taxRateBp = 1500, taxInclusive = true, deliveryC
   const reward = Math.max(0, Math.min(rewardCents, subtotal - discount));
   const goods = subtotal - discount - reward;
   const base = goods + deliveryCents;
+  const exempt = lines.reduce((a, l) => a + (l.tax_exempt ? l.unit_cents * l.qty : 0), 0);
+  const taxableGoods = exempt && subtotal ? roundCents((goods * (subtotal - exempt)) / subtotal) : goods;
+  const taxable = taxableGoods + deliveryCents;
   let tax;
   let total;
   if (taxInclusive) {
     total = base;
-    tax = roundCents((total * taxRateBp) / (10000 + taxRateBp));
+    tax = roundCents((taxable * taxRateBp) / (10000 + taxRateBp));
   } else {
     const bp = rebate && goods <= rebate.limitCents ? rebate.bp : taxRateBp;
-    tax = roundCents((base * bp) / 10000);
+    tax = roundCents((taxable * bp) / 10000);
     total = base + tax;
   }
   return { subtotal_cents: subtotal, discount_cents: discount, reward_cents: reward, delivery_cents: deliveryCents, tax_cents: tax, total_cents: total, promo_code: promoCode };

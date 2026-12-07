@@ -57,6 +57,20 @@ test('MON-06/07 discounts clamp and stack, never negative', () => {
   assert.equal(t.total_cents, 0);
 });
 
+test('MON-29 tax-exempt lines: only the taxable share is taxed, after the discount in proportion', () => {
+  const lines = [{ unit_cents: 8000, qty: 1, tax_exempt: true }, { unit_cents: 2000, qty: 1 }];
+  const o = { taxRateBp: 1300, taxInclusive: false };
+  assert.equal(totals(lines, o).tax_cents, 260);
+  const d = totals(lines, { ...o, manualDiscountCents: 1000 }); // 10% off the bill: taxable share 1800
+  assert.equal(d.tax_cents, 234);
+  assert.equal(d.total_cents, 9234);
+  assert.equal(totals([{ unit_cents: 5000, qty: 1, tax_exempt: true }], o).tax_cents, 0);
+  assert.equal(totals(lines, { ...o, deliveryCents: 500 }).tax_cents, 325); // delivery taxed like the food
+  const nz = totals([{ unit_cents: 2300, qty: 1 }, { unit_cents: 1000, qty: 1, tax_exempt: true }], { taxRateBp: 1500, taxInclusive: true });
+  assert.equal(nz.total_cents, 3300);
+  assert.equal(nz.tax_cents, 300);
+});
+
 test('MON-08 promo minimum spend', () => {
   const t = totals([{ unit_cents: 900, qty: 1 }], { promo: { active: true, type: 'amt', value: 200, code: 'MIN10', min_cents: 1000 } });
   assert.equal(t.discount_cents, 0);

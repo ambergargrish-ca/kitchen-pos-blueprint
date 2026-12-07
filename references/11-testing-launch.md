@@ -23,6 +23,8 @@
 9. Live mode guard: test key with live mode on; mock switch with live mode on.
 10. Per product: each vertical's own flows (appointments, memberships, claims, barcodes) and a word-rewrite snapshot.
 
+Tests that depend on today's date fail on the first of the month or near a month end (a trial that should cover "this month", a payment from ten hours ago that falls in last month). Build expected ranges from the date the test runs, or freeze the clock.
+
 ## CI
 
 Syntax check, unit tests, then migrations + seed + end-to-end against a local worker, then deploy every product. Mock switches on in CI only.

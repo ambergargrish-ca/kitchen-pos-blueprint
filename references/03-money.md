@@ -20,10 +20,14 @@ discount  = clamp(promo, 0, subtotal)            promo only if active and subtot
 discount  = min(subtotal, discount + manual)     manual discounts stack, capped
 reward    = clamp(reward, 0, subtotal - discount)
 base      = subtotal - discount - reward + delivery
-inclusive: total = base; tax = round(total * bp / (10000 + bp))
-exclusive: tax = round(base * bp' / 10000); total = base + tax
+taxable   = round((subtotal - discount - reward) * (subtotal - exempt) / subtotal) + delivery
+           exempt = sum of lines flagged tax exempt; no exempt lines means taxable = base
+inclusive: total = base; tax = round(taxable * bp / (10000 + bp))
+exclusive: tax = round(taxable * bp' / 10000); total = base + tax
            bp' = rebate rate when the food part is under the rebate limit
 ```
+
+Tax-exempt lines (an exempt health service, zero-rated groceries) take their share of bill discounts in proportion, so only the taxable share is taxed (MON-29). Which products are exempt is the business's call with its accountant.
 
 Then tip (not taxed) on top, gift card and deposit payments against the total.
 
