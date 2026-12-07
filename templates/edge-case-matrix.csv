@@ -280,3 +280,22 @@ TEN-12,P1,"Tenancy, platform and billing",Query parameter limits,,todo
 REG-06,P1,Regions and law,Surcharge law changes by region and date,,todo
 DEV-06,P1,Devices and apps,Cloud printer loses a job mid-print,,todo
 DEV-07,P1,Devices and apps,Cash drawer opens at the wrong time,,todo
+MON-29,P0,Money and pricing,Tax-exempt lines on a mixed bill,scripts/money.test.mjs,passing
+MON-30,P1,Money and pricing,Public holiday surcharge,,todo
+POS-34,P0,Tabs and the POS,Cash goes missing between counts,,todo
+PAY-19,P1,Payments,Provider test events trip the live payments alarm,,todo
+BKG-08,P1,"Bookings, deposits and waitlist",Confirm by text reply,,todo
+INT-10,P0,Delivery apps and other POS systems,Menu sync from another POS undoes the business's work,,todo
+AI-13,P0,Phone AI agent,"Bots talked out of their job, or flooded",,todo
+MSG-09,P0,"Texts, email and marketing",Text pumping and toll fraud,,todo
+INV-08,P1,Inventory and purchasing,Retail variants and stock limits,,todo
+STF-10,P1,"Staff, time and payroll",Cash tips paid twice,,todo
+TEN-14,P1,"Tenancy, platform and billing",Platform invoices left unpaid,,todo
+TEN-15,P1,"Tenancy, platform and billing",No way to leave,,todo
+TEN-16,P1,"Tenancy, platform and billing",Wide tables hit the database's column limit,,todo
+REG-07,P2,Regions and law,Tipping norms differ by country,,todo
+SEC-09,P1,Security and web,"Bots on sign-up, sign-in codes and demo forms",,todo
+SEC-10,P0,Security and web,Small auth mistakes a common-attacks review finds,,todo
+DEV-08,P1,Devices and apps,Printing stops when the internet does,,todo
+DEV-09,P1,Devices and apps,App store rules on paying for your own service,,todo
+DEV-10,P2,Devices and apps,Background location on Android,,todo

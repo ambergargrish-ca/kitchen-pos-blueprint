@@ -63,4 +63,6 @@ Kiosk (paired by one-time link, device token, idle reset), receipt printers (cop
 
 - Cloud printers that poll for work (for example Star CloudPRNT, Epson Server Direct Print) need no PC on site. A job sent but not confirmed returns to the queue after about a minute (DEV-06).
 - Cash drawer on the printer's drawer port: opens on a live cash payment, not on an offline replay; drawer jobs go first, once, and expire after a couple of minutes; a manual "open till" is a logged no-sale on the Z report (DEV-07).
+- Printers on the venue's own network keep dockets printing when the internet is down: the tablet app sends ESC/POS straight to the printer's private address and marks offline replays as already printed (DEV-08).
+- Cash control: fixed no-sale reasons, a counted float, blind close, a second manager for differences, an append-only cash ledger, and cash tips paid at the till left out of payroll (POS-34, STF-10).
 - Customer-facing display and a public pickup board: dishes, money and order numbers only (POS-30).

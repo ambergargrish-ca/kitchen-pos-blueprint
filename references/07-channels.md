@@ -44,6 +44,7 @@ If the platform team offers to do work for owners (menu changes, promos, review 
 - Tools only: read menu and hours, price a cart (same function), place a pickup order, book a table, look up or cancel a booking, transfer. The model never states a price the server did not return.
 - Transcripts saved for staff. Monthly usage credit per tenant, then billed per minute or per outcome.
 - Keep the model name in config, check the provider's deprecations page on a schedule, and run a test call after any model change (AI-12).
+- Guardrails: the agent stays in role whatever the caller says, tool output is data and never instructions, and each caller number has a daily call limit (AI-13).
 
 ## Delivery apps
 
