@@ -71,6 +71,27 @@ Read `references/09-replicate.md`. Map the new business onto the same primitives
 - **Full (before each deploy batch):** all unit tests, then migrations + fresh seed + the end-to-end run against a local server, including the second-tenant isolation checks and every P0 edge case.
 - Detail in `references/11-testing-launch.md`.
 
+## Done means (check every line before calling an area done)
+
+- [ ] All money is integer cents and rates are basis points
+- [ ] The server reprices every order; client totals are ignored
+- [ ] A second tenant is in the seed and the isolation checks pass
+- [ ] Every money state change is idempotent (webhooks, terminal results, offline replays, double taps)
+- [ ] Balances move only through atomic updates plus a ledger row
+- [ ] Payment results are read back from the provider before anything is marked paid
+- [ ] Live money is off by default, and keys for the wrong mode are refused
+- [ ] Modules are enforced on the server, not only hidden in the UI
+- [ ] Every P0 row in `references/edge-cases.md` for the touched area passes
+- [ ] Quick tier passed for this change; full tier passed before the deploy batch
+
+## First run: learn how this project works
+
+Before the first build in a project, ask the user four short questions, one at a time: who it is for, what they already use (stack, brand, design system), what has gone wrong before, and one past example they consider good. Save the answers, with a link to that example, in `docs/kitchen-pos-blueprint-notes.md` in their project. On every later run, read that file before anything else.
+
+## When the output is wrong: fix the skill, not the chat
+
+When the user corrects a result, do not only patch that one result. Add a dated line to `docs/kitchen-pos-blueprint-notes.md` (`- YYYY-MM-DD: what was wrong -> what to do instead`) and follow it on every future run. For that project, the notes win where they disagree with this file. If the lesson applies to every project, open an issue or pull request on this repo so the skill itself improves.
+
 ## Reference map
 
 | File | Read when |
