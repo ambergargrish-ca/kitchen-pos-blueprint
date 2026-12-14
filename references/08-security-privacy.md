@@ -36,7 +36,7 @@ Platform secret store only. Encrypt third-party tokens and sensitive identifiers
 
 ## Web
 
-HSTS, Content-Security-Policy with no inline or third-party scripts, `frame-ancestors 'none'`, Permissions-Policy, escape all output, CSV formula-injection guard on exports.
+HSTS, Content-Security-Policy with no inline or third-party scripts, `frame-ancestors 'none'` (or `'self'` on the few pages the app frames itself), Permissions-Policy, escape all output, CSV formula-injection guard on exports.
 
 ## Audit
 
@@ -84,7 +84,7 @@ Beyond the ship-safe five, check each of these before go-live:
 - **Input validation.** Clean and cap every field on the server (length, type, range, enum).
 - **Rate limiting.** See the ship-safe five.
 - **API inventory.** Know every live route; retire old ones, and keep dev and demo routes off in production.
-- **Configuration.** HSTS, a strict Content-Security-Policy, `frame-ancestors 'none'`, `nosniff`, a tight Permissions-Policy, and CORS `*` only on public routes that carry no cookies. When you tighten the policy, keep `'self'` where the app frames its own pages and open those screens in an end-to-end test (SEC-12).
+- **Configuration.** HSTS, a strict Content-Security-Policy, `frame-ancestors 'none'` (`'self'` only on pages the app frames itself), `nosniff`, a tight Permissions-Policy, and CORS `*` only on public routes that carry no cookies. When you tighten the policy, keep `'self'` in `frame-src` on the page that frames and in `frame-ancestors` on the page being framed, and open those screens in an end-to-end test (SEC-12).
 
 ## Lessons from a pre-launch penetration test
 
