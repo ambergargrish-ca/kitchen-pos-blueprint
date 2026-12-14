@@ -46,6 +46,9 @@ Use a Connect-style marketplace product so each business has its own processor a
 - Amount-only charges (a business keeping its own POS): no tax added, never a kitchen ticket (POS-29).
 - Readers belong to the business's processor account; every call carries that account id.
 - Mock terminal for tests (for example: amounts ending in 05 cents decline), dead in live mode.
+- Self-order kiosks drop a card payment only after the terminal confirms the card was not taken; until then they show "checking" (TRM-10). A late second approval on a paid order is noted with the provider's reference for a refund in the provider's dashboard, never added to the order (TRM-11).
+- New terminal providers go behind one adapter contract, built from public docs, sandbox only and off by default until certified (TRM-12).
+- Card payments recorded while offline are flagged, capped, and need a manager on replay where the business takes cards only through terminals (OFF-11).
 
 ## Surcharges (Canada)
 
@@ -65,4 +68,5 @@ Kiosk (paired by one-time link, device token, idle reset), receipt printers (cop
 - Cash drawer on the printer's drawer port: opens on a live cash payment, not on an offline replay; drawer jobs go first, once, and expire after a couple of minutes; a manual "open till" is a logged no-sale on the Z report (DEV-07).
 - Printers on the venue's own network keep dockets printing when the internet is down: the tablet app sends ESC/POS straight to the printer's private address and marks offline replays as already printed (DEV-08).
 - Cash control: fixed no-sale reasons, a counted float, blind close, a second manager for differences, an append-only cash ledger, and cash tips paid at the till left out of payroll (POS-34, STF-10).
-- Customer-facing display and a public pickup board: dishes, money and order numbers only (POS-30).
+- Customer-facing display and a public pickup board: dishes, money and order numbers only (POS-30). Pair a customer display with a login that can only read its location's guest bill, never a staff sign-in (DEV-11).
+- Till counts are blind at open and close and share a small try budget before a manager is needed (POS-35).
