@@ -7,11 +7,11 @@
 3. If session creation fails, cancel the order and tell the guest.
 4. Mark paid only from a verified webhook or a server-side read of the transaction: approved, same amount, same currency, not used before, same live/test mode.
 5. On paid: send to the kitchen (or hold for order ahead), award points, text the guest, push to their POS if connected.
-6. Clean-up job cancels unpaid orders after 45 minutes and returns held balances. A late payment for a cancelled order raises a refund task.
+6. Clean-up job cancels unpaid orders after 45 minutes and returns held balances, but never an order whose card terminal has not answered yet (TRM-13). A late payment for a cancelled order raises a refund task.
 
 ## Webhooks
 
-- Verify signatures on the raw body (HMAC, constant-time compare). Each provider has its own scheme; some send two destinations (platform account and connected accounts) with different secrets.
+- Verify signatures on the raw body (HMAC, constant-time compare), only with a secret held on the server, never a key found in the message, on staging too (INT-11). Each provider has its own scheme; some send two destinations (platform account and connected accounts) with different secrets.
 - Insert `(provider, event_id)` into `webhook_events` first; on conflict, return 200 and stop.
 - If the work after that insert fails, delete the row and answer with an error so the provider's retry is processed (PAY-13). Only a final result (paid, refunded) should block later notifications for the same payment; an early "not complete yet" notification must not.
 - Answer fast (some providers need a reply within seconds), do slow work after.
@@ -28,7 +28,7 @@ Accept restricted keys (`rk_`) as well as secret keys (`sk_`) of the right mode 
 
 ## Card holds for order ahead
 
-For scheduled orders, authorise the card at checkout and capture it when the order is released to the kitchen. Cancelling before release only voids the hold, so there is no refund and no card fee. Keep order-ahead shorter than the provider's hold window (Stripe documents about 7 days for most online card holds; check yours). If the capture fails at release, cancel before anything is cooked and tell the guest; retry temporary errors on the next run. See PAY-14.
+For scheduled orders, authorise the card at checkout and capture it when the order is released to the kitchen. Cancelling before release only voids the hold, so there is no refund and no card fee. Keep order-ahead shorter than the provider's hold window (Stripe documents about 7 days for most online card holds; check yours). If the capture fails at release, cancel before anything is cooked and tell the guest; retry temporary errors on the next run. See PAY-14. Points, stamps and referral rewards are granted when the hold is captured, not when it is placed (PAY-20).
 
 ## Card disputes
 
@@ -64,7 +64,7 @@ Compare flat pricing vs interchange-plus using card sales, average bill, online 
 
 Kiosk (paired by one-time link, device token, idle reset), receipt printers (copy, reprint), cash drawer (opens on cash payment only, logged), handhelds (same app, phone layout).
 
-- Cloud printers that poll for work (for example Star CloudPRNT, Epson Server Direct Print) need no PC on site. A job sent but not confirmed returns to the queue after about a minute (DEV-06).
+- Cloud printers that poll for work (for example Star CloudPRNT, Epson Server Direct Print) need no PC on site. Their secret travels in a header, not in the address (DEV-12). A job sent but not confirmed returns to the queue after about a minute (DEV-06).
 - Cash drawer on the printer's drawer port: opens on a live cash payment, not on an offline replay; drawer jobs go first, once, and expire after a couple of minutes; a manual "open till" is a logged no-sale on the Z report (DEV-07).
 - Printers on the venue's own network keep dockets printing when the internet is down: the tablet app sends ESC/POS straight to the printer's private address and marks offline replays as already printed (DEV-08).
 - Cash control: fixed no-sale reasons, a counted float, blind close, a second manager for differences, an append-only cash ledger, and cash tips paid at the till left out of payroll (POS-34, STF-10).

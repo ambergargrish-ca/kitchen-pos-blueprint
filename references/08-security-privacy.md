@@ -5,7 +5,7 @@
 - Passwords and PINs: PBKDF2-SHA256 (100,000+ iterations) or Argon2id, per-user salt.
 - PIN lookup: HMAC(pin, server pepper) so the database alone cannot be searched. Refuse PIN sign-in on any deployed server without the pepper.
 - Trusted devices: a signed device cookie after a full sign-in. PIN failures from untrusted devices share a per-business limit (for example 10 an hour) that never locks out trusted tablets. Manager PINs 6 digits.
-- Rate limits per IP, per account and per business.
+- Rate limits per IP, per account and per business. Count only wrong passwords, so nobody can lock a colleague out (SEC-15), and never key a limit on an id the caller chooses (SEC-14).
 - Cookies: staff HttpOnly, Secure, SameSite=Strict; guests SameSite=Lax (90 days); platform admin separate cookie, 8 hours, behind SSO with two-factor before live.
 - Every state-changing call needs a custom header (blocks cross-site form posts).
 
@@ -36,7 +36,7 @@ Platform secret store only. Encrypt third-party tokens and sensitive identifiers
 
 ## Web
 
-HSTS, Content-Security-Policy with no inline or third-party scripts, `frame-ancestors 'none'` (or `'self'` on the few pages the app frames itself), Permissions-Policy, escape all output, CSV formula-injection guard on exports.
+HSTS, Content-Security-Policy with no inline or third-party scripts, `frame-ancestors 'none'` (or `'self'` on the few pages the app frames itself), Permissions-Policy, escape all output, CSV formula-injection guard on exports (one writer for every download, BOF-06). If inline scripts need a nonce, add it where the server writes the script, never to the finished page (SEC-13).
 
 ## Audit
 
@@ -96,3 +96,7 @@ A full outside test before launch found the same shape again and again: a rule e
 - **Every public texting form shares one guard** with atomic budgets (MSG-10); call limits are atomic and stop only the AI (AI-14).
 - **AI that changes settings prepares a card a person presses**, tied to its business and refused once out of date (AI-15).
 - **Approvals cover one exact action.** A manager's approval for a gift card sale names the amount and type and expires (GL-11).
+- **Platform roles are scoped on every screen**, not just the main list (TEN-20).
+- **Rewards wait for real money**, not a card hold (PAY-20).
+- **No borrowed keys.** A webhook secret never comes from the request (INT-11), and a device secret never sits in a web address (DEV-12).
+- **Your domain mails only the person on the order** (ORD-25).
