@@ -299,3 +299,41 @@ SEC-10,P0,Security and web,Small auth mistakes a common-attacks review finds,,to
 DEV-08,P1,Devices and apps,Printing stops when the internet does,,todo
 DEV-09,P1,Devices and apps,App store rules on paying for your own service,,todo
 DEV-10,P2,Devices and apps,Background location on Android,,todo
+POS-35,P0,Tabs and the POS,Recounting until the till matches,,todo
+OFF-11,P0,Offline mode,Card payments recorded while offline,,todo
+ORD-23,P1,Online ordering and guests,Ordering inside a chat app,,todo
+ORD-24,P1,Online ordering and guests,Order emails,,todo
+REF-11,P0,Refunds,Cancelling a refunded order gives the gift card back twice,,todo
+TRM-10,P0,Card terminals,Kiosk cancel before the terminal answers,,todo
+TRM-11,P1,Card terminals,A second approval for an order already paid,,todo
+TRM-12,P1,Card terminals,"Adding a terminal provider under an NDA, or with no public docs",,todo
+GL-11,P0,Gift cards and loyalty,"Gift cards sold by card or ""other"" without the money",,todo
+AI-14,P0,Phone AI agent,Call limits that are easy to dodge or that block real guests,,todo
+AI-15,P0,Phone AI agent,An AI chat that changes settings,,todo
+MSG-10,P0,"Texts, email and marketing",Every public endpoint that sends a text,,todo
+INV-09,P1,Inventory and purchasing,The same supplier invoice saved twice,,todo
+INV-10,P2,Inventory and purchasing,Portions left and food about to go off,,todo
+BOF-09,P2,"Back office, reports and accounting",A forecast that guesses,,todo
+TEN-17,P0,"Tenancy, platform and billing",Custom domain taken over,,todo
+TEN-18,P0,"Tenancy, platform and billing",Location locks bypassed by business-wide screens,,todo
+TEN-19,P0,"Tenancy, platform and billing",Support sessions that can do too much,,todo
+SEC-11,P0,Security and web,Linked accounts outlive a password change,,todo
+SEC-12,P1,Security and web,A tighter security policy breaks your own screens,,todo
+DEV-11,P1,Devices and apps,A guest-facing screen signed in as staff,,todo
+POS-36,P1,Tabs and the POS,The drawer opens but the cash move is never recorded,,todo
+ORD-25,P1,Online ordering and guests,"""Email me the receipt"" used to mail strangers",,todo
+PAY-20,P0,Payments,Rewards earned on a card hold,,todo
+REF-12,P1,Refunds,A refund that stops half way,,todo
+TRM-13,P0,Card terminals,A clean-up job cancels an order the terminal is still charging,,todo
+INT-11,P0,Delivery apps and other POS systems,A webhook key taken from the request,,todo
+INT-12,P1,Delivery apps and other POS systems,Packaging and recycling fees added twice,,todo
+AI-16,P1,Phone AI agent,An ordering widget inside someone else's assistant,,todo
+MSG-11,P1,"Texts, email and marketing","""Code sent"" when nothing was sent",,todo
+BOF-10,P1,"Back office, reports and accounting",Exports and invoices that quietly leave rows out,,todo
+TEN-20,P0,"Tenancy, platform and billing",A platform sales login that sees every business,,todo
+TEN-21,P1,"Tenancy, platform and billing",Selling a limited number of paid spots,,todo
+TEN-22,P1,"Tenancy, platform and billing",A database blip raised as an outage,,todo
+SEC-13,P0,Security and web,A script nonce stamped on the finished page,,todo
+SEC-14,P1,Security and web,Limits and caches keyed on something the caller chooses,,todo
+SEC-15,P1,Security and web,Locking a colleague out by guessing,,todo
+DEV-12,P1,Devices and apps,A device secret in its web address,,todo
