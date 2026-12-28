@@ -337,3 +337,17 @@ SEC-13,P0,Security and web,A script nonce stamped on the finished page,,todo
 SEC-14,P1,Security and web,Limits and caches keyed on something the caller chooses,,todo
 SEC-15,P1,Security and web,Locking a colleague out by guessing,,todo
 DEV-12,P1,Devices and apps,A device secret in its web address,,todo
+REF-13,P0,Refunds,Refunding one dish on a bill partly paid by a coupon or points,,todo
+GL-12,P1,Gift cards and loyalty,The business's own staff earn platform-funded rewards,,todo
+BKG-09,P0,"Bookings, deposits and waitlist","A missed-appointment fee charged without a clear policy, or twice",,todo
+MSG-12,P1,"Texts, email and marketing",Typed-in text becomes a link in an email,,todo
+TEN-23,P1,"Tenancy, platform and billing",Two people saving settings undo each other,,todo
+TEN-24,P0,"Tenancy, platform and billing",A test run cut off by its time limit still deploys,,todo
+VRT-13,P0,Replicating to other verticals,Health appointment messages say what the visit is for,,todo
+VRT-14,P1,Replicating to other verticals,A practitioner's registration or insurance lapses,,todo
+VRT-15,P1,Replicating to other verticals,Visit receipts an insurer or tax return will not accept,,todo
+VRT-16,P1,Replicating to other verticals,Insurer claims that need the business's own licence,,todo
+VRT-17,P0,Replicating to other verticals,A patient view across clinics leaks health information,,todo
+VRT-18,P0,Replicating to other verticals,Test results or health records go live before the groundwork,,todo
+VRT-19,P1,Replicating to other verticals,A marketplace for regulated professions charges like a restaurant one,,todo
+SEC-16,P1,Security and web,A provider changes its certificate authority and pinned clients break,,todo

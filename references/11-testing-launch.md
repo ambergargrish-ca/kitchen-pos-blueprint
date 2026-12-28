@@ -27,7 +27,7 @@ Tests that depend on today's date fail on the first of the month or near a month
 
 ## CI
 
-Syntax check, unit tests, then migrations + seed + end-to-end against a local worker, then deploy every product. Mock switches on in CI only.
+Syntax check, unit tests, then migrations + seed + end-to-end against a local worker, then deploy every product. Mock switches on in CI only. Deploy only when the test job succeeded (or was deliberately skipped): a job cut off by its time limit ends as cancelled, not failed, so a "not failed" guard would ship untested code (TEN-24).
 
 ## Edge-case gate
 
