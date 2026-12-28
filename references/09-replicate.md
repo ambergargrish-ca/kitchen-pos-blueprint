@@ -20,7 +20,7 @@ The restaurant POS is the hardest vertical: tabs, kitchen routing, delivery, tip
 | Vertical | New modules |
 |---|---|
 | Salon | Appointments: providers, their services and hours, time off, 15-minute grid, buffers, no double-booking (checked in the insert), deposits, reminders, self-cancel cut-off, retail at checkout |
-| Clinic, dental | Appointments plus insurer direct billing: insurance on file with consent, sealed identifiers, claims routed by insurer, insurer/patient split, second plan, denials to a patient pay link, deposits matched to claims, receivables by age. Not a clinical record |
+| Clinic, dental | Appointments plus insurer direct billing: insurance on file with consent, sealed identifiers, claims routed by insurer, insurer/patient split, second plan, denials to a patient pay link, deposits matched to claims, receivables by age. Not a clinical record. Messages never name the service; practitioner registration and insurance dates gate online booking; visit receipts carry the registration number; missed-appointment fees only by a manager (VRT-13 to VRT-19, BKG-09) |
 | Gym | Memberships: plans, saved-card renewals, dunning (day 0, 3, 7, expire day 10), freezes, cancel now or at period end, check-in by member number or mobile, online join |
 | Shop | Barcode lookup (UPC-A and EAN-13 match), stock counts and moves, reorder levels, age checks at the till, open-price items |
 
